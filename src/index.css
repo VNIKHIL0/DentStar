@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card-bg);
+  --color-border: var(--border-color);
+  --color-muted: var(--muted);
+  --color-primary: #C5A880;
+  --color-primary-dark: #A68A61;
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --animate-gradient: gradient-flow 8s ease infinite;
+  --animate-scroll-left: scroll-left 30s linear infinite;
+  
+  @keyframes gradient-flow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  :root {
+    --background: #FAFAF8;
+    --foreground: #0A0A0A;
+    --card-bg: #FFFFFF;
+    --border-color: #E5E5E5;
+    --muted: #666666;
+  }
+  .dark {
+    --background: #0A0A0A;
+    --foreground: #FAFAF8;
+    --card-bg: #1A1A1A;
+    --border-color: #333333;
+    --muted: #A3A3A3;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    transition-property: color, background-color;
+    transition-duration: 300ms;
+    -webkit-font-smoothing: antialiased;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: rgb(255 255 255 / 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .dark .glass {
+    background-color: rgb(0 0 0 / 0.7);
+    border: 1px solid rgb(255 255 255 / 0.1);
+  }
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, #C5A880, #E3CBA8);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
